@@ -1,0 +1,18 @@
+university-management-system/
+├── src/
+│   ├── main/
+│   │   ├── java/
+│   │   │   └── com/university/
+│   │   │       ├── model/
+│   │   │       ├── dao/
+│   │   │       ├── service/
+│   │   │       └── servlet/
+│   │   ├── webapp/
+│   │   │   ├── css/
+│   │   │   ├── js/
+│   │   │   ├── images/
+│   │   │   └── WEB-INF/
+│   │   └── resources/
+│   └── test/
+├── pom.xml
+└── README.md

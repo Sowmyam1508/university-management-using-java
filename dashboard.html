@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - University Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="images/university-logo.png" alt="University Logo">
+                <span>UMS</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#dashboard" class="nav-link" onclick="showSection('dashboard')">Dashboard</a></li>
+                <li><a href="#students" class="nav-link" onclick="showSection('students')">Students</a></li>
+                <li><a href="#faculty" class="nav-link" onclick="showSection('faculty')">Faculty</a></li>
+                <li><a href="#college" class="nav-link" onclick="showSection('college')">College Info</a></li>
+                <li><a href="#" class="nav-link" onclick="logout()">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="content-section active">
+            <h1>Dashboard</h1>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Students</h3>
+                    <p class="stat-number" id="totalStudents">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Faculty</h3>
+                    <p class="stat-number" id="totalFaculty">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Departments</h3>
+                    <p class="stat-number">5</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Students Section -->
+        <section id="students" class="content-section">
+            <div class="section-header">
+                <h1>Student Management</h1>
+                <button class="btn-primary" onclick="showAddStudentForm()">Add Student</button>
+            </div>
+            
+            <div class="table-container">
+                <table id="studentsTable" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Photo</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Department</th>
+                            <th>Enrollment Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentsTableBody">
+                        <!-- Dynamic content -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Faculty Section -->
+        <section id="faculty" class="content-section">
+            <div class="section-header">
+                <h1>Faculty Management</h1>
+                <button class="btn-primary" onclick="showAddFacultyForm()">Add Faculty</button>
+            </div>
+            
+            <div class="table-container">
+                <table id="facultyTable" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Photo</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Department</th>
+                            <th>Designation</th>
+                            <th>Joining Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="facultyTableBody">
+                        <!-- Dynamic content -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- College Information Section -->
+        <section id="college" class="content-section">
+            <h1>College Information</h1>
+            <div class="college-info">
+                <div class="college-images">
+                    <img src="images/college-main.jpg" alt="Main Building" class="college-img">
+                    <img src="images/college-library.jpg" alt="Library" class="college-img">
+                    <img src="images/college-lab.jpg" alt="Laboratory" class="college-img">
+                </div>
+                <div class="college-details">
+                    <h2>About Our University</h2>
+                    <p>Established in 1950, our university has been a beacon of excellence in higher education...</p>
+                    <div class="college-stats">
+                        <div class="college-stat">
+                            <h3>Founded</h3>
+                            <p>1950</p>
+                        </div>
+                        <div class="college-stat">
+                            <h3>Campus Size</h3>
+                            <p>200 Acres</p>
+                        </div>
+                        <div class="college-stat">
+                            <h3>Programs</h3>
+                            <p>50+</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for Add/Edit Student -->
+    <div id="studentModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('studentModal')">&times;</span>
+            <h2 id="studentModalTitle">Add Student</h2>
+            <form id="studentForm">
+                <input type="hidden" id="studentId" name="studentId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name:</label>
+                        <input type="text" id="firstName" name="firstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name:</label>
+                        <input type="text" id="lastName" name="lastName" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone:</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="department">Department:</label>
+                        <select id="department" name="department" required>
+                            <option value="">Select Department</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Mathematics">Mathematics</option>
+                            <option value="Physics">Physics</option>
+                            <option value="Chemistry">Chemistry</option>
+                            <option value="Biology">Biology</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="enrollmentDate">Enrollment Date:</label>
+                        <input type="date" id="enrollmentDate" name="enrollmentDate" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="profileImage">Profile Image URL:</label>
+                    <input type="url" id="profileImage" name="profileImage">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('studentModal')">Cancel</button>
+                    <button type="submit" class="btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

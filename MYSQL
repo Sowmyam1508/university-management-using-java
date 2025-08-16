@@ -1,0 +1,53 @@
+CREATE DATABASE university_db;
+USE university_db;
+
+-- Students table
+CREATE TABLE students (
+    student_id INT AUTO_INCREMENT PRIMARY KEY,
+    first_name VARCHAR(50) NOT NULL,
+    last_name VARCHAR(50) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    phone VARCHAR(15),
+    department VARCHAR(50),
+    enrollment_date DATE,
+    profile_image VARCHAR(255),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+-- Faculty table
+CREATE TABLE faculty (
+    faculty_id INT AUTO_INCREMENT PRIMARY KEY,
+    first_name VARCHAR(50) NOT NULL,
+    last_name VARCHAR(50) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    phone VARCHAR(15),
+    department VARCHAR(50),
+    designation VARCHAR(50),
+    joining_date DATE,
+    salary DECIMAL(10,2),
+    profile_image VARCHAR(255),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+-- Admin users table (for authentication)
+CREATE TABLE admin_users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Insert default admin user
+INSERT INTO admin_users (username, password) VALUES ('admin', 'admin123');
+
+-- Sample data
+INSERT INTO students (first_name, last_name, email, phone, department, enrollment_date) VALUES
+('John', 'Doe', 'john.doe@university.edu', '+1-555-0123', 'Computer Science', '2024-01-15'),
+('Jane', 'Smith', 'jane.smith@university.edu', '+1-555-0124', 'Mathematics', '2024-01-16'),
+('Alice', 'Johnson', 'alice.johnson@university.edu', '+1-555-0125', 'Physics', '2024-01-17');
+
+INSERT INTO faculty (first_name, last_name, email, phone, department, designation, joining_date, salary) VALUES
+('Dr. Robert', 'Wilson', 'robert.wilson@university.edu', '+1-555-0201', 'Computer Science', 'Professor', '2020-08-15', 75000.00),
+('Dr. Sarah', 'Davis', 'sarah.davis@university.edu', '+1-555-0202', 'Mathematics', 'Associate Professor', '2018-07-10', 65000.00);
